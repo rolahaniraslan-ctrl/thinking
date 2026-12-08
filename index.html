@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Note, While I'm Finding the Words</title>
+<style>
+:root{--bg:#171716;--panel:#242321;--cream:#eee4d5;--muted:#bcb2a4;--gold:#c9a77d;--line:#554b3f;--warm:#8f7157}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,#6c58452b,transparent 55%),linear-gradient(120deg,#171716,#201e1b 55%,#171716);z-index:-2}
+.rain{position:fixed;inset:-20% 0 0;pointer-events:none;opacity:.17;background-image:repeating-linear-gradient(104deg,transparent 0 18px,#a9b4b91c 19px,#a9b4b91c 20px,transparent 21px 39px);background-size:100% 100%;animation:rain 1.1s linear infinite;z-index:-1}
+@keyframes rain{to{transform:translateY(35px)}}nav{position:absolute;top:0;left:0;right:0;padding:23px 7vw;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}nav span:last-child{color:var(--gold)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 70px;position:relative}.lamp{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:210px;height:210px;border-radius:50%;background:#c9a77d12;filter:blur(25px)}.hero-inner{max-width:780px;position:relative}.eyebrow,.tag{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(48px,8vw,88px);line-height:1.02;font-weight:400;margin:25px 0}h1 em,h2 em{color:var(--gold);font-weight:400}.intro{font-size:clamp(17px,2.4vw,21px);line-height:1.9;color:var(--muted);max-width:650px;margin:0 auto 34px}.button{display:inline-block;border:1px solid var(--gold);padding:14px 23px;color:var(--cream);background:transparent;text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font:10px Arial,sans-serif;cursor:pointer;transition:.25s}.button:hover{background:var(--gold);color:#201a14}.hint{margin-top:70px;color:#887d70;font:9px Arial,sans-serif;letter-spacing:.24em}
+section{max-width:980px;margin:auto;padding:100px 25px}.center{text-align:center}h2{font-size:clamp(36px,6vw,61px);font-weight:400;line-height:1.12;margin:18px 0 24px}.bodycopy{font-size:18px;line-height:1.95;color:var(--muted);max-width:730px}.center .bodycopy{margin:0 auto}.rule{height:1px;max-width:70px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}.note{min-height:205px;text-align:left;padding:27px 23px;border:1px solid #76634c66;background:linear-gradient(145deg,#292724,#201f1d);cursor:pointer;transition:.3s}.note:hover,.note.open{border-color:var(--gold);transform:translateY(-4px)}.note small{font:9px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}.note h3{font-size:24px;font-weight:400;margin:18px 0 9px}.note p{font:13px/1.8 Arial,sans-serif;color:var(--muted);margin:0}.hidden{display:none;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font:13px/1.8 Arial,sans-serif;color:#e4d6c5}.note.open .hidden{display:block}
+.panel{border:1px solid #76634c66;background:linear-gradient(145deg,#292724,#201f1d);padding:clamp(25px,5vw,55px);position:relative}.panel:before{content:"";position:absolute;inset:10px;border:1px solid #c9a77d20;pointer-events:none}.quote{font-size:clamp(25px,4vw,39px);line-height:1.45;max-width:800px;margin:35px auto;color:#eee2d1}.steps{margin:40px auto 0;max-width:740px;text-align:left}.step{padding:21px 0 21px 27px;border-left:1px solid var(--warm);position:relative}.step:before{content:"";position:absolute;left:-5px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px #c9a77d66}.step h3{font-size:22px;font-weight:400;margin:0 0 8px}.step p{font:14px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.interactive{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px 0}.choice{border:1px solid var(--line);padding:12px 16px;background:#242321;color:var(--muted);font:11px Arial,sans-serif;cursor:pointer}.choice.active{border-color:var(--gold);color:var(--cream);background:#393126}.response{max-width:650px;min-height:78px;margin:20px auto 0;color:var(--cream);font-size:20px;line-height:1.7}
+.letter-wrap{margin:38px auto 0;max-width:750px}.letter{display:none;background:#e9decd;color:#45382b;text-align:left;padding:clamp(25px,5vw,48px);font-size:16px;line-height:1.95;box-shadow:0 20px 60px #0007}.letter.show{display:block;animation:appear .7s ease}.letter h3{font-size:30px;font-weight:400;margin-top:0;color:#785b3f}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}footer{text-align:center;padding:35px;color:#887d70;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:700px){.note-grid{grid-template-columns:1fr}.note{min-height:unset}.hero{padding-top:135px}section{padding:78px 22px}nav{padding:20px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><div class="rain"></div>
+<nav><span>A note from me to you</span><span>For Akram · with love</span></nav>
+<header class="hero"><div class="lamp"></div><div class="hero-inner">
+<div class="eyebrow">For the days when words don't come easily</div>
+<h1>A little note,<br><em>while I'm finding the words.</em></h1>
+<p class="intro">Hey, my love. I know things have felt tense lately. I don't want to pretend everything is perfect. I just want you to know what's happening in my heart, even when I struggle to say it out loud.</p>
+<a class="button" href="#what-i-mean">Read what I can't always say</a><div class="hint">TAKE YOUR TIME · THERE'S NO RUSH</div>
+</div></header>
+<section id="what-i-mean" class="center">
+<div class="tag">01 — Please don't misunderstand my quiet</div><h2>My silence isn't<br><em>the end of trying.</em></h2>
+<p class="bodycopy">I know I haven't been able to talk as much as I wish I could lately. Sometimes I have so much going on inside that I can't find the right words, or even know where to begin. I'm not choosing silence to shut you out. I'm trying to understand my feelings and think clearly about us.</p>
+<div class="note-grid">
+<article class="note" onclick="this.classList.toggle('open')"><small>01 / WHAT YOU SEE</small><h3>When I'm quiet</h3><p>It may look like I have nothing to say.</p><div class="hidden">But there are thoughts I haven't managed to put into words yet. Please don't assume that quiet means I don't care.</div></article>
+<article class="note" onclick="this.classList.toggle('open')"><small>02 / WHAT'S INSIDE</small><h3>I'm still thinking</h3><p>I'm trying to understand what's hurting us.</p><div class="hidden">I'm thinking about what we can change, what we need from each other, and what small steps could make things better.</div></article>
+<article class="note" onclick="this.classList.toggle('open')"><small>03 / WHAT I WANT</small><h3>I want us to work</h3><p>Not by pretending, but by understanding.</p><div class="hidden">I don't expect one conversation to fix everything. I want us to keep making room for honest conversations when we're both ready.</div></article>
+</div><p class="tag" style="margin-top:30px">Tap each note to read a little more</p>
+</section>
+<div class="rule"></div>
+<section>
+<div class="tag">02 — I'm not ignoring the problems</div><h2>I'm trying to find<br><em>a way through them.</em></h2>
+<div class="panel"><p class="bodycopy" style="margin:0">I know love doesn't magically solve every difficult thing between two people. There are things we need to understand, conversations we may need to have, and patterns we may need to change. I'm thinking about solutions because what we have matters to me. I may not have the answers yet, and I may not always know how to explain my thoughts, but I'm not doing nothing.</p></div>
+<p class="quote center">“I might not have the words today, but I'm still looking for a way forward.”</p>
+</section>
+<div class="rule"></div>
+<section class="center">
+<div class="tag">03 — What I hope we can remember</div><h2>We're on the same side<br><em>of this, not opposite sides.</em></h2>
+<p class="bodycopy">I don't want either of us to feel like we have to win against the other. I want us to understand what is happening between us and face the problem together, without forgetting that both of us have feelings that deserve care.</p>
+<div class="steps">
+<div class="step"><h3>Let's slow things down.</h3><p>We don't have to solve everything in the middle of a tense moment.</p></div>
+<div class="step"><h3>Let's listen to understand.</h3><p>Not to prepare a reply, not to prove who's right — just to hear what the other person is really saying.</p></div>
+<div class="step"><h3>Let's look for real solutions.</h3><p>Small changes, clearer communication, and honest effort from both of us matter more than perfect promises.</p></div>
+<div class="step"><h3>Let's remember we're human.</h3><p>We can get overwhelmed, need a little time, and still care deeply about each other.</p></div>
+</div></section>
+<div class="rule"></div>
+<section class="center">
+<div class="tag">04 — If I can't explain it, let me show you</div><h2>Choose a little reminder<br><em>from my heart.</em></h2>
+<p class="bodycopy">Maybe one of these says what I haven't been able to say properly.</p>
+<div class="interactive"><button class="choice active" onclick="showMessage(this,0)">If I go quiet</button><button class="choice" onclick="showMessage(this,1)">If things feel hard</button><button class="choice" onclick="showMessage(this,2)">If you doubt us</button></div>
+<div class="response" id="response" aria-live="polite">If I go quiet, please know I'm not asking you to guess everything. I just need a little patience while I find my words. I am still here, and I am still trying.</div>
+</section>
+<div class="rule"></div>
+<section id="letter" class="center">
+<div class="tag">05 — The words I wanted you to have</div><h2>One honest letter.<br><em>No perfect speeches.</em></h2>
+<p class="bodycopy">Open it whenever you feel ready. You don't have to reply to it right away.</p>
+<button class="button" onclick="openLetter()">Open my letter</button>
+<div class="letter-wrap"><article class="letter" id="letterPaper" aria-live="polite">
+<h3>My Akram,</h3>
+<p>I know things between us haven't been the easiest lately. I feel the tension too, and I know there are things we need to work through. I don't want to act like nothing is wrong, because I care about us too much to pretend.</p>
+<p>There's something I need you to understand: I'm not always able to talk or explain myself properly these days. Sometimes the words just don't come, even when my mind is full. Please don't read that as me not caring, not trying, or giving up on us.</p>
+<p>I am thinking about our problems. I'm trying to understand what we can do differently, what might help us feel heard, and how we can make things better. I may take time to find the right words, but that doesn't mean I've stopped looking for solutions.</p>
+<p>I don't expect you to carry everything, and I don't want to carry everything alone either. I want us to be a team: two people who can be honest about what hurts, take responsibility for their part, and work toward something healthier together.</p>
+<p>I love you. I know love isn't the only thing a relationship needs, and that's why I want us to keep learning how to understand each other better. We don't have to fix it all today. I just hope we don't forget that we're worth trying for.</p>
+<p>When I struggle to speak, please remember this: my quiet is not indifference. Sometimes it's me trying to find a gentle, honest way to reach you.</p>
+<p style="font-style:italic">I'm still here, still thinking, still hoping we can find our way — together.<br>Yours, Rola 🤍</p>
+</article></div>
+</section>
+<footer>Made with love · not a perfect promise, just an honest one</footer>
+<script>
+const messages=[
+"If I go quiet, please know I'm not asking you to guess everything. I just need a little patience while I find my words. I am still here, and I am still trying.",
+"If things feel hard, I don't want us to ignore that. I want us to take a breath, understand what's happening, and work on one thing at a time — with care for both of us.",
+"If you doubt us, I can't answer every fear with one sentence. I can only be honest: you matter to me, our relationship matters to me, and I'm thinking about how we can make things better."
+];
+function showMessage(btn,i){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('response').textContent=messages[i]}
+function openLetter(){const p=document.getElementById('letterPaper');p.classList.add('show');p.scrollIntoView({behavior:'smooth',block:'center'})}
+</script>
+</body></html>
